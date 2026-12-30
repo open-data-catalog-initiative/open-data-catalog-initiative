@@ -221,7 +221,7 @@ artifact. Missing historical evidence is explicit and is not fabricated.
 ## Unity Catalog view deployment
 
 An administrator selects the **Within-domain catalog** and **Cross-domain catalog**
-for each Data Domain on the Unity Catalog Source system's **Open Data Catalog Initiative catalogs**
+for each Data Domain on the Unity Catalog Source system's **Sharing catalogs**
 tab. Both selectors search the catalogs returned by that registration. A catalog
 must already exist and the saved connection must be able to create views in it.
 The deployment worker uses `duc__<use_case_name>__<activity_name>` for all

@@ -97,6 +97,8 @@ it('explains approved secure view deployment before the catalog destinations', a
   // Administrators see the purpose and approval boundary before choosing destinations.
   const view = mount(SourceOdciCatalogs, { props: { sourceId: 2 } })
   await flushPromises()
+  expect(view.get('h2').text()).toBe('Sharing catalogs')
+  expect(view.get('aside').text()).toContain('Choose where to publish secure views')
   expect(view.get('aside').text()).toContain('Secure access for approved Use Case Activities')
   expect(view.get('aside').text()).toContain('column access, masking and row filters')
   expect(view.findAll('ol li')).toHaveLength(3)
@@ -107,7 +109,7 @@ it('explains approved secure view deployment before the catalog destinations', a
 })
 
 it('shows the shared fetching dialog until catalog loading settles', async () => {
-  // Entering Open Data Catalog Initiative catalogs and explicitly refreshing both use the same automatic loading feedback.
+  // Entering Sharing catalogs and explicitly refreshing both use the same automatic loading feedback.
   let resolve!: (value: Awaited<ReturnType<typeof getOdciCatalogOptions>>) => void
   vi.mocked(getOdciCatalogOptions).mockImplementationOnce(
     () =>

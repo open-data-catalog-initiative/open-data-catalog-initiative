@@ -1033,7 +1033,7 @@ a named person or Data Product owner.
 ## Durable scan operation history
 
 The backend records metadata/quality scan context and every explicit Unity Catalog
-listing request, including catalog discovery, Open Data Catalog Initiative catalog options and the
+listing request, including catalog discovery, sharing catalog options and the
 listing used to validate catalog assignments. No log-viewing UI is added by this
 feature. Connection tests retain their existing separate connection-test receipt.
 

@@ -72,14 +72,10 @@ def _source(
 ) -> SourceSystem:
     # Deployment governance is reserved for administrators.
     if not is_admin(actor):
-        raise HTTPException(
-            403, "Only administrators can manage Open Data Catalog Initiative catalogs"
-        )
+        raise HTTPException(403, "Only administrators can manage sharing catalogs")
     source, _ = _load(system_id, db, actor, for_update=lock)
     if source.source_type not in UNITY_SOURCE_TYPES:
-        raise HTTPException(
-            422, "Open Data Catalog Initiative catalogs require a Unity Catalog Source"
-        )
+        raise HTTPException(422, "Sharing catalogs require a Unity Catalog Source")
     return source
 
 
@@ -125,7 +121,7 @@ def _fetch_available(
     if config.connector_type != "unity_catalog":
         raise HTTPException(
             422,
-            "Open Data Catalog Initiative catalogs require a Unity Catalog connection",
+            "Sharing catalogs require a Unity Catalog connection",
         )
     key = configuration_key(source, stored)
     code, credential = source.code, stored.encrypted_password

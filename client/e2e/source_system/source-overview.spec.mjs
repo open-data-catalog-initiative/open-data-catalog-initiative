@@ -84,11 +84,9 @@ test('Source section links use shared page spacing and remain keyboard reachable
       await page.setViewportSize({ width, height: 900 })
       await page.goto(route)
       const navigation = page.getByRole('navigation', { name: 'Source system sections' })
-      // Unity administrators can also navigate to Open Data Catalog Initiative catalog assignments.
+      // Unity administrators can also navigate to sharing catalog assignments.
       await expect(navigation.getByRole('link')).toHaveCount(8)
-      await expect(
-        navigation.getByRole('link', { name: 'Open Data Catalog Initiative catalogs' }),
-      ).toBeVisible()
+      await expect(navigation.getByRole('link', { name: 'Sharing catalogs' })).toBeVisible()
       await expect(navigation.getByRole('link', { name: 'Data Assets', exact: true })).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
       // Top-level sections use shared page spacing; nested inventory sections alone are compact.

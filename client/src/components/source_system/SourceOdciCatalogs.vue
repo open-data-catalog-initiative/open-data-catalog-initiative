@@ -143,7 +143,7 @@ watch(
   <!-- Both Unity destinations share the same fetching dialog and close it when the request settles. -->
   <UnityCatalogFetchDialog v-if="refreshing" state="loading" />
   <section class="odci-catalogs" aria-labelledby="odci-catalogs-heading">
-    <h2 id="odci-catalogs-heading">Open Data Catalog Initiative catalogs</h2>
+    <h2 id="odci-catalogs-heading">Sharing catalogs</h2>
     <!-- Explain how these destinations deliver approved data access before administrators assign them. -->
     <aside class="odci-catalogs__intro" aria-labelledby="odci-catalogs-purpose">
       <div class="odci-catalogs__intro-layout">
@@ -153,9 +153,9 @@ watch(
         <div>
           <h3 id="odci-catalogs-purpose">Secure access for approved Use Case Activities</h3>
           <p>
-            Choose where Open Data Catalog Initiative deploys secure views of the data requested by
-            teams. After a Data Use Contract is approved, its requested tables are exposed as views
-            in a dedicated schema for the Use Case Activity.
+            Choose where to publish secure views for each Data Domain. Once a Data Use Contract is
+            approved, the deployment service publishes the approved tables as secure views in a
+            dedicated schema for the Use Case Activity.
           </p>
           <ol class="odci-catalogs__steps" aria-label="Secure view deployment">
             <li>
@@ -164,7 +164,7 @@ watch(
             </li>
             <li>
               <strong>Deploy a dedicated schema</strong>
-              <p>Create a contract schema in the assigned Open Data Catalog Initiative catalog.</p>
+              <p>Create or reuse the activity’s schema in the assigned sharing catalog.</p>
             </li>
             <li>
               <strong>Access secure views</strong>

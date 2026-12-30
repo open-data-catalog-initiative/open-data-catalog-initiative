@@ -587,7 +587,7 @@ describe('Source system detail', () => {
     },
   )
   it.each([true, false])(
-    'keeps Open Data Catalog Initiative catalogs and Reconciliation administrator-only alongside Filter Groups (%s)',
+    'keeps Sharing catalogs and Reconciliation administrator-only alongside Filter Groups (%s)',
     async (administrator) => {
       vi.mocked(getEffectiveCapabilities).mockResolvedValue({
         resource_type: 'source_system',
@@ -603,9 +603,7 @@ describe('Source system detail', () => {
       await flushPromises()
       const navigation = wrapper.get('nav[aria-label="Source system sections"]')
       expect(navigation.text()).toContain('Filter Groups')
-      expect(navigation.text().includes('Open Data Catalog Initiative catalogs')).toBe(
-        administrator,
-      )
+      expect(navigation.text().includes('Sharing catalogs')).toBe(administrator)
       expect(navigation.text().includes('Reconciliation')).toBe(administrator)
       expect(navigation.text().includes('Mapping Catalogs')).toBe(administrator)
       if (administrator) {
@@ -1299,7 +1297,7 @@ it.each(['unity_catalog', 'databricks_unity_catalog'])(
     const navigation = wrapper.get('nav[aria-label="Source system sections"]')
     expect(navigation.text()).not.toContain('Mapping Catalogs')
     expect(navigation.text()).toContain('Filter Groups')
-    expect(navigation.text()).toContain('Open Data Catalog Initiative catalogs')
+    expect(navigation.text()).toContain('Sharing catalogs')
     await wrapper.setProps({ activeTab: 'mapping-catalogs' })
     await flushPromises()
     expect(wrapper.findComponent({ name: 'SourceSystemSetup' }).exists()).toBe(false)

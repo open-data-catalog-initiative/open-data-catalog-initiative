@@ -2,7 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import OdciCatalogPicker from './OdciCatalogPicker.vue'
 
-describe('Open Data Catalog Initiative catalog picker', () => {
+describe('Sharing catalog picker', () => {
   it('searches a large Source catalog inventory and saves a keyboard selection', async () => {
     // Search and keyboard selection operate on the domain-specific catalog options supplied by the page.
     const wrapper = mount(OdciCatalogPicker, {

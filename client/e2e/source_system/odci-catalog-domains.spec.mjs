@@ -224,9 +224,7 @@ for (const [width, theme] of [
   [1440, 'light'],
   [390, 'dark'],
 ])
-  test(`Open Data Catalog Initiative catalogs shared fetching popup ${width} ${theme}`, async ({
-    page,
-  }) => {
+  test(`Sharing catalogs loading dialog ${width} ${theme}`, async ({ page }) => {
     await sourceScanHistoryFixture(page)
     await page.setViewportSize({ width, height: 900 })
     await page.addInitScript(

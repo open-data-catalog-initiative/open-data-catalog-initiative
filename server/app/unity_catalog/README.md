@@ -28,7 +28,7 @@ change between provider releases.
 9. [Identity, updates and missing metadata](#identity-updates-and-missing-metadata)
 10. [Lineage and optional volume discovery](#lineage-and-optional-volume-discovery)
 11. [History, diagnostics and troubleshooting](#history-diagnostics-and-troubleshooting)
-12. [Open Data Catalog Initiative destinations and view deployment](#open-data-catalog-initiative-destinations-and-view-deployment)
+12. [Sharing catalogs and view deployment](#sharing-catalogs-and-view-deployment)
 13. [Runtime settings](#runtime-settings)
 14. [Package map and maintenance](#package-map-and-maintenance)
 15. [Validation and provider references](#validation-and-provider-references)
@@ -45,7 +45,7 @@ change between provider releases.
 | Asset | Imported physical metadata, such as a catalog, schema, table, view or column, with Open Data Catalog Initiative identity and governance. |
 | Scan run | One accepted unit of queued background work with progress, ownership and a terminal outcome. |
 | Catalog listing | An immediate request for catalog names, recorded in operational history independently of metadata scans. |
-| Open Data Catalog Initiative catalog assignment | A deployment destination for approved Use Case data sharing. It does not decide which source catalogs are scanned. |
+| Sharing catalog assignment | A deployment destination for approved Use Case data sharing. It does not decide which source catalogs are scanned. |
 
 The full domain vocabulary lives in [GLOSSARY.md](../../../GLOSSARY.md).
 Data Domain ownership is a business boundary; Application Domain responsibility
@@ -62,7 +62,7 @@ in [`../source_systems/`](../source_systems/). Other connectors reuse that code.
    appropriate, business ownership through the shared Source setup.
 2. **Test connectivity.** Confirm that the configured identity can contact the
    service. Optionally inspect bounded table/view metadata samples for a catalog.
-3. **Fetch catalog names.** Mapping Catalogs and Open Data Catalog Initiative catalogs use the
+3. **Fetch catalog names.** Mapping Catalogs and Sharing catalogs use the
    immediate listing path. This does not wait for a metadata worker.
 4. **Define and publish mappings.** Include the catalogs that Open Data Catalog Initiative should
    scan, exclude unwanted catalogs and resolve Data Domain assignments/conflicts.
@@ -76,7 +76,7 @@ in [`../source_systems/`](../source_systems/). Other connectors reuse that code.
    metadata and containment, and retain incomplete or conflicting evidence safely.
 9. **Finalize and report.** Reconcile only where coverage proves absence, collect
    eligible lineage and publish the outcome, counters and grouped diagnostics.
-10. **Optionally configure secure sharing.** Choose Open Data Catalog Initiative catalog
+10. **Optionally configure secure sharing.** Choose sharing catalog
     destinations; approved Data Use Contracts use a separate deployment worker.
 
 ```mermaid
@@ -93,7 +93,7 @@ flowchart TD
     I --> J[Apply metadata and containment]
     J --> K[Safe reconciliation and lineage]
     K --> L[History and grouped diagnostics]
-    D --> M[Open Data Catalog Initiative destination assignments]
+    D --> M[Sharing catalog assignments]
     M --> N[Approved contract view deployment]
 ```
 
@@ -233,7 +233,7 @@ These paths are backend route paths; deployment-specific API prefixes are omitte
 
 This request does **not** claim or revoke the metadata scan lease, cancel queued
 work, or consume a metadata worker slot. A scan can continue while an authorized
-user opens Mapping Catalogs or Open Data Catalog Initiative catalogs. Listing still depends on
+user opens Mapping Catalogs or Sharing catalogs. Listing still depends on
 API request capacity, provider availability and its own request timeout; worker
 independence is not a guarantee that an unavailable provider will respond.
 
@@ -565,7 +565,7 @@ respected within the configured budget; an excessive wait fails rather than
 silently shortening the provider's cooldown. Cancellation remains distinguishable
 from a successful empty response.
 
-## Open Data Catalog Initiative destinations and view deployment
+## Sharing catalogs and view deployment
 
 This is a separate workflow from metadata import.
 

@@ -328,7 +328,7 @@ const tabs = computed(() =>
           ? []
           : [{ key: 'filter-groups', label: 'Filter Groups' }]),
         ...(canManageOdciCatalogs.value
-          ? [{ key: 'odci-catalogs', label: 'Open Data Catalog Initiative catalogs' }]
+          ? [{ key: 'odci-catalogs', label: 'Sharing catalogs' }]
           : []),
         ...(canManageOdciCatalogs.value
           ? [{ key: 'reconciliation', label: 'Reconciliation' }]
