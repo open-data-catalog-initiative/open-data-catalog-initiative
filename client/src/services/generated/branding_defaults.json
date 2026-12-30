@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "preset": "blue",
+  "organization_name": "Your organization",
+  "organization_short_name": "your organization",
+  "application_name": "Open Data Catalog Initiative",
+  "browser_title": "Open Data Catalog Initiative",
+  "logo_alt": "Open Data Catalog Initiative",
+  "logo": null,
+  "favicon": null,
+  "hero": null,
+  "headline": "Discover trusted data",
+  "introduction": "Find and reuse governed data products across your organization.",
+  "focal_x": 100,
+  "focal_y": 50,
+  "overlay": 0
+}

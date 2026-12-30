@@ -1,0 +1,60 @@
+# Local evaluation only. Production uses deploy/docker/compose.yaml.
+name: odci-local
+services:
+  db:
+    image: postgres:16
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        chown postgres:postgres /run/odci
+        export POSTGRES_PASSWORD="$$(head -c 32 /dev/urandom | base64)"
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - data:/var/lib/postgresql/data
+      - credentials:/run/odci
+      - ./scripts/local-postgres.sh:/docker-entrypoint-initdb.d/local.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENV: DEVELOPMENT
+      DB_HOST: db
+      DB_NAME: catalog
+      DB_USER: catalog
+      DB_PASSWORD_FILE: /run/odci/password
+      ENCRYPTION_KEY_FILE: /run/odci/key
+      EMBEDDING_MODEL_DOWNLOAD_ON_STARTUP: "false"
+      EMBEDDING_MODEL_LOAD_ON_STARTUP: "false"
+      DATA_ISSUE_EVIDENCE_DIRECTORY: /var/lib/odci/evidence
+      LOGGING_DIRECTORY: /tmp/odci-logs
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export DB_PASSWORD="$$(cat /run/odci/password)"
+        export ENCRYPTION_KEY="$$(cat /run/odci/key)"
+        python -m alembic upgrade head
+        exec /usr/local/bin/odci api
+    volumes:
+      - credentials:/run/odci:ro
+      - evidence:/var/lib/odci/evidence
+    ports:
+      - "127.0.0.1:${ODCI_HTTP_PORT:-8080}:8000"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/odci", "health", "api"]
+      interval: 5s
+      timeout: 5s
+      start_period: 90s
+volumes:
+  data:
+  credentials:
+  evidence:
