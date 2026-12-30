@@ -107,7 +107,7 @@
     "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@dbml/core": "^13.1.0",
+    "@dbml/core": "^13.1.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@types/d3-drag": "^3.0.7",
