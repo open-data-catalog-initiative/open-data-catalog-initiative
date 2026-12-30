@@ -409,11 +409,13 @@ for (const anonymous of [false, true]) {
     await expect
       .poll(() => qualityRequests.at(-1)?.searchParams.get('source_system_id'))
       .toBe('101')
-    // Navigation may promote Data Quality into the configured primary destinations.
-    const qualityEntry = page.locator('.navigation-link[href="#data-quality"]:visible')
+    // At 1440px the full catalog name moves Data quality into the More menu.
+    const navigation = page.getByRole('navigation', { name: 'Primary navigation', exact: true })
+    await navigation.getByRole('button', { name: 'More', exact: true }).click()
+    const qualityEntry = navigation.locator('.more-panel a[href="#data-quality"]')
     await expect(qualityEntry).toBeVisible()
-    // Primary navigation uses text labels; entity glyphs belong to overflow entries.
-    await expect(qualityEntry).toHaveText('Data quality')
+    await expect(qualityEntry.locator('strong')).toHaveText('Data quality')
+    await expect(qualityEntry).toHaveAttribute('aria-current', 'page')
     expect(unexpected).toEqual([])
     if (anonymous) {
       expect(readPaths).toContain('/api/public/data-quality/overview')
